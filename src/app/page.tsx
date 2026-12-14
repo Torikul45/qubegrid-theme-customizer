@@ -73,6 +73,7 @@ async function loadHeroImage(): Promise<string> {
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("General");
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   // Undo / Redo history
   const [history, setHistory] = useState<string[]>([]);
@@ -375,8 +376,19 @@ export default function Home() {
         </button>
       </div>
 
-      <div className="grid min-h-[calc(100vh-73px)] grid-cols-1 lg:grid-cols-[220px_1fr]">
-        <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
+      <div
+        className={`grid min-h-[calc(100vh-73px)] grid-cols-1 ${
+          isSidebarCollapsed
+            ? "lg:grid-cols-[72px_1fr]"
+            : "lg:grid-cols-[220px_1fr]"
+        }`}
+      >
+        <Sidebar
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          isCollapsed={isSidebarCollapsed}
+          onToggle={() => setIsSidebarCollapsed((prev) => !prev)}
+        />
 
         <section className="grid grid-cols-1 gap-6 p-5 xl:grid-cols-2 xl:p-8">
           <SettingsPanel activeTab={activeTab}>
