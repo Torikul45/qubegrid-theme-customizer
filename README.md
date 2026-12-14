@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QubeGrid – E-commerce Theme Customizer
+
+A responsive e-commerce theme customization dashboard built with **Next.js, React, TypeScript, and Tailwind CSS**.
+
+QubeGrid allows users to customize an online store's appearance through a settings dashboard with a live preview. Changes are reflected instantly in the storefront preview.
+
+## Features
+
+### General Settings
+- Customize store name.
+- Change primary and secondary colors.
+- Select font family.
+- Reusable dynamic form component.
+
+### Header Settings
+- Customize navigation items.
+- Reorder navigation items using drag and drop.
+- Toggle announcement bar visibility.
+
+### Hero Section
+- Customize hero heading and subheading.
+- Set background image URL.
+- Upload a local hero image with preview.
+- Customize button text and URL.
+- Enable or disable the hero section.
+
+### Featured Products
+- Customize section heading.
+- Select the number of products.
+- Choose predefined products.
+- Enable or disable the section.
+
+### Footer Settings
+- Customize footer description.
+- Add social media links.
+- Customize copyright text.
+
+### Additional Features
+- Live storefront preview.
+- Desktop and mobile preview modes.
+- Save settings using browser localStorage.
+- Discard unsaved changes with confirmation.
+- Undo and redo customization changes.
+- Smooth preview transitions.
+- Responsive dashboard layout.
+
+## Technologies Used
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- React Hooks
+- HTML
+- CSS
+- Browser localStorage API
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── page.tsx
+│   ├── globals.css
+│   └── layout.tsx
+│
+└── components/
+    ├── Sidebar.tsx
+    ├── DashboardHeader.tsx
+    ├── SettingsPanel.tsx
+    ├── StorePreview.tsx
+    ├── FeaturedProductsSettings.tsx
+    └── DynamicForm.tsx
+```
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd qubegrid-theme-customizer
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## State Management
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The application uses React Hooks to manage customization settings and preview states.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `useState` manages store settings, active tabs, preview mode, and uploaded image state.
+- `useEffect` handles settings persistence and history updates.
+- `useRef` helps manage undo/redo history.
+- Props pass customization
