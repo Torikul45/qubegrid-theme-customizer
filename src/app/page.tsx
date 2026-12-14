@@ -8,6 +8,69 @@ import StorePreview from "@/components/StorePreview";
 import FeaturedProductsSettings from "@/components/FeaturedProductsSettings";
 import DynamicForm from "@/components/DynamicForm";
 
+const IMAGE_DB_NAME = "qubegrid-image-db";
+const IMAGE_STORE_NAME = "images";
+const HERO_IMAGE_KEY = "heroImageFile";
+
+function openImageDatabase(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(IMAGE_DB_NAME, 1);
+
+    request.onupgradeneeded = () => {
+      const database = request.result;
+
+      if (!database.objectStoreNames.contains(IMAGE_STORE_NAME)) {
+        database.createObjectStore(IMAGE_STORE_NAME);
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function saveHeroImage(image: string): Promise<void> {
+  const database = await openImageDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(IMAGE_STORE_NAME, "readwrite");
+
+    transaction.objectStore(IMAGE_STORE_NAME).put(image, HERO_IMAGE_KEY);
+
+    transaction.oncomplete = () => {
+      database.close();
+      resolve();
+    };
+
+    transaction.onerror = () => {
+      database.close();
+      reject(transaction.error);
+    };
+  });
+}
+
+async function loadHeroImage(): Promise<string> {
+  const database = await openImageDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(IMAGE_STORE_NAME, "readonly");
+
+    const request = transaction
+      .objectStore(IMAGE_STORE_NAME)
+      .get(HERO_IMAGE_KEY);
+
+    request.onsuccess = () => {
+      database.close();
+      resolve(typeof request.result === "string" ? request.result : "");
+    };
+
+    request.onerror = () => {
+      database.close();
+      reject(request.error);
+    };
+  });
+}
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState("General");
 
@@ -59,6 +122,18 @@ export default function Home() {
   const [copyrightText, setCopyrightText] = useState(
     "© 2026 My Online Store. All rights reserved.",
   );
+  // Load uploaded hero image from IndexedDB
+  useEffect(() => {
+    loadHeroImage()
+      .then((image) => {
+        if (image) {
+          setHeroImageFile(image);
+        }
+      })
+      .catch(() => {
+        console.error("Unable to load uploaded hero image.");
+      });
+  }, []);
 
   // Load saved settings from localStorage
   useEffect(() => {
@@ -225,11 +300,13 @@ export default function Home() {
     applySettings(nextSettings);
   };
 
-  
-  // Save settings to localStorage
-  const handleSave = () => {
+  // Save settings to localStorage and hero image to IndexedDB
+  const handleSave = async () => {
     try {
       localStorage.setItem("qubegrid-settings", JSON.stringify(settings));
+
+      await saveHeroImage(heroImageFile);
+
       alert("Settings saved successfully!");
     } catch {
       alert("Unable to save settings. Please try again.");
@@ -237,7 +314,7 @@ export default function Home() {
   };
 
   // Discard unsaved changes
-  const handleDiscard = () => {
+  const handleDiscard = async () => {
     const confirmed = window.confirm(
       "Are you sure you want to discard all unsaved changes?",
     );
@@ -255,7 +332,9 @@ export default function Home() {
       const parsed = JSON.parse(savedSettings) as typeof settings;
 
       applySettings(parsed);
-      setHeroImageFile("");
+
+      const savedImage = await loadHeroImage();
+      setHeroImageFile(savedImage);
 
       const savedSnapshot = JSON.stringify(parsed);
 
@@ -273,10 +352,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-slate-100 text-slate-900">
-      <DashboardHeader
-        onSave={handleSave}
-        onDiscard={handleDiscard}
-      />
+      <DashboardHeader onSave={handleSave} onDiscard={handleDiscard} />
 
       {/* Undo / Redo buttons */}
       <div className="flex justify-end gap-2 border-b border-slate-200 bg-white px-5 py-3">
