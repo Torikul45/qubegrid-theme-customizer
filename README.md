@@ -78,7 +78,7 @@ src/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Torikul45/qubegrid-theme-customizer
 ```
 
 ### 2. Navigate to the project directory
@@ -108,4 +108,7 @@ The application uses React Hooks to manage customization settings and preview st
 - `useState` manages store settings, active tabs, preview mode, and uploaded image state.
 - `useEffect` handles settings persistence and history updates.
 - `useRef` helps manage undo/redo history.
-- Props pass customization
+- - Props pass customization data between reusable components.
+## Live Demo
+
+[View Live Website](https://qubegrid-theme-customizer-tau.vercel.app/)
