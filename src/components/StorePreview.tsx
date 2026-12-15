@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -80,7 +81,6 @@ export default function StorePreview({
   const validHeroImage =
     heroImageFile || (isValidImageUrl(heroImage) ? heroImage.trim() : "");
 
-  // Dynamic CSS Variables
   const previewStyles = {
     "--primary": primaryColor,
     "--secondary": secondaryColor,
@@ -90,21 +90,28 @@ export default function StorePreview({
   } as CSSProperties;
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-6">
+      {/* Preview Header */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold">Live Preview</h2>
-          <p className="text-xs text-slate-500">Changes appear instantly</p>
+          <h2 className="text-lg font-bold tracking-tight text-slate-800">
+            Live Preview
+          </h2>
+          <p className="mt-1 text-xs text-slate-500">
+            Changes appear instantly
+          </p>
         </div>
 
-        <div className="flex gap-2">
+        {/* Preview Mode Toggle */}
+        <div className="flex rounded-xl border border-slate-200 bg-slate-100 p-1">
           <button
             type="button"
             onClick={() => setPreviewMode("desktop")}
-            className={`rounded-lg px-4 py-2 text-sm font-medium ${
+            aria-pressed={previewMode === "desktop"}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-300 ease-out ${
               previewMode === "desktop"
-                ? "bg-indigo-600 text-white"
-                : "bg-slate-100 text-slate-700"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-200"
+                : "text-slate-600 hover:bg-white hover:text-slate-900"
             }`}
           >
             Desktop
@@ -113,10 +120,11 @@ export default function StorePreview({
           <button
             type="button"
             onClick={() => setPreviewMode("mobile")}
-            className={`rounded-lg px-4 py-2 text-sm font-medium ${
+            aria-pressed={previewMode === "mobile"}
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-300 ease-out ${
               previewMode === "mobile"
-                ? "bg-indigo-600 text-white"
-                : "bg-slate-100 text-slate-700"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-200"
+                : "text-slate-600 hover:bg-white hover:text-slate-900"
             }`}
           >
             Mobile
@@ -124,8 +132,9 @@ export default function StorePreview({
         </div>
       </div>
 
+      {/* Store Preview Frame */}
       <div
-        className={`mx-auto min-h-125 w-full overflow-hidden rounded-lg border border-slate-200 transition-[max-width] duration-300 ease-in-out ${
+        className={`mx-auto min-h-125 w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg transition-[max-width] duration-500 ease-in-out ${
           previewMode === "mobile" ? "max-w-100" : "max-w-full"
         }`}
         style={previewStyles}
@@ -133,7 +142,7 @@ export default function StorePreview({
         {/* Announcement Bar */}
         {showAnnouncement && (
           <div
-            className="px-4 py-2 text-center text-xs text-white"
+            className="px-4 py-2.5 text-center text-xs font-medium text-white transition-colors duration-300"
             style={{ backgroundColor: "var(--primary)" }}
           >
             {announcementText}
@@ -141,8 +150,8 @@ export default function StorePreview({
         )}
 
         {/* Header */}
-        <div
-          className="flex flex-wrap items-center justify-between gap-4 px-5 py-5"
+        <header
+          className="flex flex-wrap items-center justify-between gap-4 border-b border-black/5 px-5 py-5"
           style={{ backgroundColor: "var(--secondary)" }}
         >
           {validLogoUrl ? (
@@ -152,11 +161,11 @@ export default function StorePreview({
               width={96}
               height={40}
               unoptimized
-              className="h-10 max-w-24 object-contain"
+              className="h-10 max-w-24 object-contain transition-transform duration-300 hover:scale-105"
             />
           ) : (
             <span
-              className="text-lg font-bold"
+              className="text-lg font-bold tracking-tight"
               style={{ color: "var(--primary)" }}
             >
               {storeName || "My Online Store"}
@@ -169,15 +178,20 @@ export default function StorePreview({
               .map((item) => item.trim())
               .filter(Boolean)
               .map((item, index) => (
-                <span key={`${item}-${index}`}>{item}</span>
+                <span
+                  key={`${item}-${index}`}
+                  className="cursor-pointer transition-colors duration-200 hover:font-semibold hover:text-indigo-600"
+                >
+                  {item}
+                </span>
               ))}
           </nav>
-        </div>
+        </header>
 
         {/* Hero */}
         {heroEnabled && (
-          <div
-            className="relative flex min-h-80 flex-col items-center justify-center bg-cover bg-center p-8 text-center"
+          <section
+            className="relative flex min-h-80 flex-col items-center justify-center bg-cover bg-center p-8 text-center transition-all duration-500"
             style={{
               backgroundImage: validHeroImage
                 ? `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("${validHeroImage}")`
@@ -186,14 +200,14 @@ export default function StorePreview({
             }}
           >
             <h3
-              className="text-3xl font-bold text-white"
+              className="text-3xl font-bold text-white transition-transform duration-300 hover:scale-[1.02]"
               style={{ textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}
             >
               {heroHeading}
             </h3>
 
             <p
-              className="mt-3 max-w-md text-sm text-white"
+              className="mt-3 max-w-md text-sm leading-relaxed text-white"
               style={{ textShadow: "0 1px 6px rgba(0,0,0,0.8)" }}
             >
               {heroSubheading}
@@ -201,21 +215,21 @@ export default function StorePreview({
 
             <a
               href={heroButtonUrl || "#"}
-              className="mt-6 rounded-lg px-6 py-3 text-sm font-medium text-white"
+              className="mt-6 inline-flex rounded-xl px-7 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-105 hover:shadow-xl active:scale-95"
               style={{ backgroundColor: "var(--primary)" }}
             >
               {heroButtonText}
             </a>
-          </div>
+          </section>
         )}
 
         {/* Featured Products */}
         {featuredEnabled && (
           <section
-            className="px-5 py-10"
+            className="px-5 py-12 transition-colors duration-300"
             style={{ backgroundColor: "var(--secondary)" }}
           >
-            <h3 className="mb-6 text-center text-2xl font-bold">
+            <h3 className="mb-8 text-center text-2xl font-bold tracking-tight text-slate-800">
               {featuredHeading}
             </h3>
 
@@ -224,18 +238,20 @@ export default function StorePreview({
                 {products.map((product) => (
                   <article
                     key={product.id}
-                    className="overflow-hidden rounded-lg border border-slate-200 bg-white"
+                    className="group overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:border-indigo-200 hover:shadow-xl"
                   >
                     {isValidImageUrl(product.image) ? (
-                      <Image
-                        src={product.image.trim()}
-                        alt={product.name}
-                        width={600}
-                        height={600}
-                        loading="eager"
-                        unoptimized
-                        className="aspect-square w-full object-cover"
-                      />
+                      <div className="overflow-hidden">
+                        <Image
+                          src={product.image.trim()}
+                          alt={product.name}
+                          width={600}
+                          height={600}
+                          loading="eager"
+                          unoptimized
+                          className="aspect-square w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        />
+                      </div>
                     ) : (
                       <div className="flex aspect-square items-center justify-center bg-slate-100 text-sm text-slate-400">
                         No image
@@ -243,10 +259,12 @@ export default function StorePreview({
                     )}
 
                     <div className="p-3">
-                      <h4 className="text-sm font-semibold">{product.name}</h4>
+                      <h4 className="text-sm font-semibold text-slate-800 transition-colors duration-200 group-hover:text-indigo-600">
+                        {product.name}
+                      </h4>
 
                       <p
-                        className="mt-1 text-sm font-medium"
+                        className="mt-1 text-sm font-bold"
                         style={{ color: "var(--primary)" }}
                       >
                         ${product.price}
@@ -265,22 +283,29 @@ export default function StorePreview({
 
         {/* Footer */}
         <footer
-          className="px-6 py-8 text-center text-white"
+          className="px-6 py-10 text-center text-white transition-colors duration-300"
           style={{ backgroundColor: "var(--primary)" }}
         >
-          <p className="mx-auto max-w-md text-sm">{footerDescription}</p>
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-white/90">
+            {footerDescription}
+          </p>
 
-          <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm">
+          <div className="mt-5 flex flex-wrap justify-center gap-4 text-sm">
             {socialLinks
               .split(",")
               .map((item) => item.trim())
               .filter(Boolean)
               .map((item, index) => (
-                <span key={`${item}-${index}`}>{item}</span>
+                <span
+                  key={`${item}-${index}`}
+                  className="cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:text-white/70"
+                >
+                  {item}
+                </span>
               ))}
           </div>
 
-          <p className="mt-6 border-t border-white/20 pt-4 text-xs text-white/80">
+          <p className="mt-7 border-t border-white/20 pt-5 text-xs text-white/80">
             {copyrightText}
           </p>
         </footer>

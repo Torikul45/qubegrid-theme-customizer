@@ -303,15 +303,9 @@ export default function Home() {
 
   // Save settings to localStorage and hero image to IndexedDB
   const handleSave = async () => {
-    try {
-      localStorage.setItem("qubegrid-settings", JSON.stringify(settings));
+    localStorage.setItem("qubegrid-settings", JSON.stringify(settings));
 
-      await saveHeroImage(heroImageFile);
-
-      alert("Settings saved successfully!");
-    } catch {
-      alert("Unable to save settings. Please try again.");
-    }
+    await saveHeroImage(heroImageFile);
   };
 
   // Discard unsaved changes
